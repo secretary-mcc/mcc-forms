@@ -299,7 +299,7 @@
       ],
       minSignatures: 1,
       signatures: [
-        { id: 'sig_self', role: 'Declarant', name: (d) => full(d, 'first', 'last'), required: true, prompt: (d) => `${d.first}, please sign.` },
+        { id: 'sig_self', role: 'Declarant', name: (d) => full(d, 'first', 'last'), required: true, prompt: (d) => (d.first ? `${d.first}, please sign.` : 'Please sign.') },
         { id: 'sig_w1', role: 'Witness 1', name: (d) => d.witness1_name },
         { id: 'sig_w2', role: 'Witness 2', name: (d) => d.witness2_name }
       ],
@@ -399,7 +399,7 @@
         }
       ],
       minSignatures: 1,
-      signatures: [{ id: 'sig_applicant', role: 'Applicant', name: (d) => full(d, 'first_name', 'last_name'), required: true, prompt: (d) => `${d.first_name}, please sign.` }],
+      signatures: [{ id: 'sig_applicant', role: 'Applicant', name: (d) => full(d, 'first_name', 'last_name'), required: true, prompt: (d) => (d.first_name ? `${d.first_name}, please sign.` : 'Please sign.') }],
       office: ['Room / hall assigned', 'Rental fee', 'Deposit received', 'Approved by', 'Date confirmed'],
       applicant: (d) => full(d, 'first_name', 'last_name'),
       firstName: (d) => d.first_name
